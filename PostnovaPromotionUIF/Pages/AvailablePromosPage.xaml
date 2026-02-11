@@ -1,0 +1,64 @@
+﻿<Page x:Class="PostnovaPromotionUIF.Pages.AvailablePromosPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PostnovaPromotionUIF.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Доступные промо-акции">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Доступные промо-акции" 
+                  FontSize="26" 
+                  FontWeight="Bold" 
+                  HorizontalAlignment="Center"
+                  Margin="0,0,0,20"
+                  Grid.Row="0"/>
+
+        <!-- Список доступных акций -->
+        <DataGrid Name="AvailablePromosGrid" 
+                 Grid.Row="1" 
+                 AutoGenerateColumns="False"
+                 IsReadOnly="True"
+                 Margin="0,10"
+                 SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название акции" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="120"/>
+                <DataGridTextColumn Header="Место" Binding="{Binding Location}" Width="150"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding EndDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="Продолжительность" Binding="{Binding Duration}" Width="120"/>
+                <DataGridTextColumn Header="Ставка (в час)" Binding="{Binding HourlyRate, StringFormat={}{0} руб.}" Width="100"/>
+                <DataGridTextColumn Header="Требуется" Binding="{Binding RequiredCount}" Width="80"/>
+                <DataGridTextColumn Header="Зарегистрировано" Binding="{Binding RegisteredCount}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                <DataGridTemplateColumn Header="Действия" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Name="RegisterButton" Content="Зарегистрироваться" 
+                                   Click="RegisterButton_Click"
+                                   Padding="5,2"
+                                   Tag="{Binding Id}"
+                                   IsEnabled="{Binding CanRegister}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Информация -->
+        <TextBlock Name="InfoTextBlock" 
+                  Grid.Row="2" 
+                  Margin="0,10"
+                  FontSize="14"
+                  TextWrapping="Wrap"/>
+    </Grid>
+</Page>

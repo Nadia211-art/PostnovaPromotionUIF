@@ -1,0 +1,27 @@
+﻿<Window x:Class="PostnovaPromotionUIF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PostnovaPromotionUIF"
+        mc:Ignorable="d"
+       Title="Промоутерское агентство 'МЫ!'" Height="600" Width="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель навигации -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="LightGray" >
+            <Button Name="AuthorizationBtn" Content="Авторизация" Margin="5" Padding="10" Click="AuthorizationBtn_Click"/>
+            <Button Name="RegistrationBtn" Content="Регистрация" Margin="5" Padding="10" Click="RegistrationBtn_Click"/>
+            <Button Name="MyActionsBtn" Content="Мои акции" Margin="5" Padding="10" Click="MyActionsBtn_Click"/>
+            <Button Name="AvailableActionsBtn"  Content="Доступные акции" Margin="5" Padding="10" Click="AvailableActionsBtn_Click"/>
+            <Button Name="PenaltiesBtn"  Content="Штрафы" Margin="5" Padding="10" Click="PenaltiesBtn_Click"/>
+        </StackPanel>
+
+        <!-- Контентная область -->
+        <Frame Grid.Row="1" Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
